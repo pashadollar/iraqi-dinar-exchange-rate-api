@@ -3,7 +3,7 @@
  "info": {
   "title": "Pasha Dollar API \u2014 Iraqi dinar exchange rates by city",
   "version": "1",
-  "description": "Live parallel market exchange rates of the US dollar in Iraqi dinars (USD/IQD) for 20 places in Iraq, including Baghdad, Erbil, Basra and Sulaymaniyah. Every rate is in Iraqi dinars per 100 US dollars. No forward prices. Trial: free, delayed 15 minutes, 100 requests a day. Basic: 25,000 IQD a month, live, 5,000 requests a day, 7 days of history. Pro: 75,000 IQD a month, live, 50,000 requests a day, up to a year of history. Keys: https://pashadollar.com/en/developers",
+  "description": "Live parallel market exchange rates of the US dollar in Iraqi dinars (USD/IQD) for 20 places in Iraq, including Baghdad, Erbil, Basra and Sulaymaniyah. Every rate is in Iraqi dinars per 100 US dollars. No forward prices. Trial: free for life, delayed 15 minutes, 100 requests a day. Basic: 25,000 IQD a month, live, 5,000 requests a day, 7 days of history. Pro: 75,000 IQD a month, live, 50,000 requests a day, up to a year of history. Keys: https://pashadollar.com/en/developers",
   "termsOfService": "https://pashadollar.com/en/developers",
   "contact": {
    "name": "Pasha Dollar",
@@ -416,8 +416,12 @@
       "type": "integer"
      },
      "expires_at": {
-      "type": "string",
-      "format": "date-time"
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "null when the key never expires"
      }
     }
    },

@@ -42,7 +42,7 @@ Send the key in the `X-API-Key` header, never in the URL. Errors: `401` invalid 
 
 | Plan | Price | Rates | Requests a day | History |
 |---|---|---|---|---|
-| Trial | Free | Delayed 15 minutes | 100 | — |
+| Trial | Free for life | Delayed 15 minutes | 100 | — |
 | Basic | 25,000 IQD / month (≈ $15) | Live | 5,000 | 7 days |
 | Pro | 75,000 IQD / month (≈ $45) | Live, with instant notice to your server | 50,000 | Up to a year |
 | Business | By agreement | Live | Custom | Custom |
