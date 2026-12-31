@@ -1,0 +1,437 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Pasha Dollar API \u2014 Iraqi dinar exchange rates by city",
+  "version": "1",
+  "description": "Live parallel market exchange rates of the US dollar in Iraqi dinars (USD/IQD) for 20 places in Iraq, including Baghdad, Erbil, Basra and Sulaymaniyah. Every rate is in Iraqi dinars per 100 US dollars. No forward prices. Trial: free, delayed 15 minutes, 100 requests a day. Basic: 25,000 IQD a month, live, 5,000 requests a day, 7 days of history. Pro: 75,000 IQD a month, live, 50,000 requests a day, up to a year of history. Keys: https://pashadollar.com/en/developers",
+  "termsOfService": "https://pashadollar.com/en/developers",
+  "contact": {
+   "name": "Pasha Dollar",
+   "url": "https://pashadollar.com/en/developers",
+   "email": "api@pashadollar.com"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://pashadollar.com"
+  }
+ ],
+ "security": [
+  {
+   "ApiKey": []
+  }
+ ],
+ "paths": {
+  "/v1/rates": {
+   "get": {
+    "operationId": "getRates",
+    "summary": "Current rates for every place, or for one place",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "baghdad",
+        "erbil",
+        "sulaymaniyah",
+        "basra",
+        "najaf",
+        "karbala",
+        "tuz",
+        "kirkuk",
+        "duhok",
+        "mosul",
+        "babil",
+        "diyala",
+        "anbar",
+        "salahuddin",
+        "wasit",
+        "qadisiyah",
+        "muthanna",
+        "dhiqar",
+        "maysan",
+        "halabja"
+       ]
+      },
+      "description": "Leave it out to get every place."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "One rate when city is given, otherwise a list",
+      "content": {
+       "application/json": {
+        "schema": {
+         "oneOf": [
+          {
+           "$ref": "#/components/schemas/Rate"
+          },
+          {
+           "$ref": "#/components/schemas/Rates"
+          }
+         ]
+        },
+        "example": {
+         "city": "baghdad",
+         "buy": 166600,
+         "sell": 166650,
+         "unit": "100 USD",
+         "updated_at": "2026-12-02T18:51:00+03:00",
+         "source": "pashadollar.com"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown place",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Request limit reached",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/history": {
+   "get": {
+    "operationId": "getHistory",
+    "summary": "Rate changes of one place (Basic and Pro)",
+    "parameters": [
+     {
+      "name": "city",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "baghdad",
+        "erbil",
+        "sulaymaniyah",
+        "basra",
+        "najaf",
+        "karbala",
+        "tuz",
+        "kirkuk",
+        "duhok",
+        "mosul",
+        "babil",
+        "diyala",
+        "anbar",
+        "salahuddin",
+        "wasit",
+        "qadisiyah",
+        "muthanna",
+        "dhiqar",
+        "maysan",
+        "halabja"
+       ]
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      },
+      "description": "Baghdad date"
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "format": "date"
+      },
+      "description": "Baghdad date; at most 31 days per request"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Rate changes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/History"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid dates or missing place",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Outside your plan",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown place",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Request limit reached",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/usage": {
+   "get": {
+    "operationId": "getUsage",
+    "summary": "Your plan and the requests left today",
+    "responses": {
+     "200": {
+      "description": "Usage",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Usage"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or invalid key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Request limit reached",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "ApiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-API-Key"
+   }
+  },
+  "schemas": {
+   "Rate": {
+    "type": "object",
+    "required": [
+     "city",
+     "buy",
+     "sell",
+     "unit",
+     "updated_at",
+     "source"
+    ],
+    "properties": {
+     "city": {
+      "type": "string",
+      "enum": [
+       "baghdad",
+       "erbil",
+       "sulaymaniyah",
+       "basra",
+       "najaf",
+       "karbala",
+       "tuz",
+       "kirkuk",
+       "duhok",
+       "mosul",
+       "babil",
+       "diyala",
+       "anbar",
+       "salahuddin",
+       "wasit",
+       "qadisiyah",
+       "muthanna",
+       "dhiqar",
+       "maysan",
+       "halabja"
+      ]
+     },
+     "buy": {
+      "type": "integer",
+      "description": "Iraqi dinars you get when you sell 100 US dollars"
+     },
+     "sell": {
+      "type": "integer",
+      "description": "Iraqi dinars you pay to buy 100 US dollars"
+     },
+     "unit": {
+      "type": "string",
+      "const": "100 USD"
+     },
+     "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Baghdad time, to the minute"
+     },
+     "source": {
+      "type": "string",
+      "const": "pashadollar.com"
+     }
+    }
+   },
+   "Rates": {
+    "type": "object",
+    "required": [
+     "rates"
+    ],
+    "properties": {
+     "rates": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Rate"
+      }
+     }
+    }
+   },
+   "History": {
+    "type": "object",
+    "required": [
+     "history"
+    ],
+    "properties": {
+     "history": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Rate"
+      }
+     }
+    }
+   },
+   "Usage": {
+    "type": "object",
+    "properties": {
+     "plan": {
+      "type": "string"
+     },
+     "limit_today": {
+      "type": "integer"
+     },
+     "remaining_today": {
+      "type": "integer"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "Error": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
