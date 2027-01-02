@@ -29,7 +29,7 @@ Rates are in Iraqi dinars per 100 US dollars. Times are Baghdad time. No forward
 
 | Request | Result |
 |---|---|
-| `GET /v1/rates` | All places |
+| `GET /v1/rates` | All places in your plan |
 | `GET /v1/rates?city=erbil` | One place |
 | `GET /v1/history?city=basra&from=2026-12-01&to=2026-12-02` | Price history (Basic and Pro, up to 31 days per request) |
 | `GET /v1/usage` | Your plan and the requests left today |
@@ -40,12 +40,13 @@ Send the key in the `X-API-Key` header, never in the URL. Errors: `401` invalid 
 
 ## Plans
 
-| Plan | Price | Rates | Requests a day | History |
-|---|---|---|---|---|
-| Trial | Free for life | Delayed 15 minutes | 100 | — |
-| Basic | 25,000 IQD / month (≈ $15) | Live | 5,000 | 7 days |
-| Pro | 75,000 IQD / month (≈ $45) | Live, with instant notice to your server | 50,000 | Up to a year |
-| Business | By agreement | Live | Custom | Custom |
+| Plan | Price | Places | Rates | Requests a day | History |
+|---|---|---|---|---|---|
+| Trial | Free for life | Baghdad, Erbil, Sulaymaniyah and Basra | Delayed 15 minutes | 50 | — |
+| Starter | 5,000 IQD / month (≈ $3) | All 20 | Delayed 15 minutes | 100 | — |
+| Basic | 25,000 IQD / month (≈ $15) | All 20 | Live | 5,000 | 7 days |
+| Pro | 75,000 IQD / month (≈ $45) | All 20 | Live, with instant notice to your server | 50,000 | Up to a year |
+| Business | By agreement | All 20 | Live | Custom | Custom |
 
 ## Get a key
 
@@ -61,7 +62,7 @@ No coding? Put a [free dollar price box](https://pashadollar.com/widget.html) on
 
 ## سعر الدولار في العراق — API
 
-أسعار صرف الدولار مقابل الدينار العراقي في السوق الموازي لكل المحافظات، بيعاً وشراءً، بصيغة JSON. تجربة مجانية، والاشتراك من 25,000 دينار شهرياً. [التفاصيل بالعربية](https://pashadollar.com/developers)
+أسعار صرف الدولار مقابل الدينار العراقي في السوق الموازي لكل المحافظات، بيعاً وشراءً، بصيغة JSON. تجربة مجانية، والاشتراك من 5,000 دينار شهرياً. [التفاصيل بالعربية](https://pashadollar.com/developers)
 
 ---
 

@@ -3,7 +3,7 @@
  "info": {
   "title": "Pasha Dollar API \u2014 Iraqi dinar exchange rates by city",
   "version": "1",
-  "description": "Live parallel market exchange rates of the US dollar in Iraqi dinars (USD/IQD) for 20 places in Iraq, including Baghdad, Erbil, Basra and Sulaymaniyah. Every rate is in Iraqi dinars per 100 US dollars. No forward prices. Trial: free for life, delayed 15 minutes, 100 requests a day. Basic: 25,000 IQD a month, live, 5,000 requests a day, 7 days of history. Pro: 75,000 IQD a month, live, 50,000 requests a day, up to a year of history. Keys: https://pashadollar.com/en/developers",
+  "description": "Live parallel market exchange rates of the US dollar in Iraqi dinars (USD/IQD) for 20 places in Iraq, including Baghdad, Erbil, Basra and Sulaymaniyah. Every rate is in Iraqi dinars per 100 US dollars. No forward prices. Trial: free for life, delayed 15 minutes, 50 requests a day, Baghdad, Erbil, Sulaymaniyah and Basra only. Starter: 5,000 IQD a month, all places, delayed 15 minutes, 100 requests a day. Basic: 25,000 IQD a month, live, 5,000 requests a day, 7 days of history. Pro: 75,000 IQD a month, live, 50,000 requests a day, up to a year of history. Keys: https://pashadollar.com/en/developers",
   "termsOfService": "https://pashadollar.com/en/developers",
   "contact": {
    "name": "Pasha Dollar",
@@ -25,7 +25,7 @@
   "/v1/rates": {
    "get": {
     "operationId": "getRates",
-    "summary": "Current rates for every place, or for one place",
+    "summary": "Current rates for every place in your plan, or for one place",
     "parameters": [
      {
       "name": "city",
@@ -56,7 +56,7 @@
         "halabja"
        ]
       },
-      "description": "Leave it out to get every place."
+      "description": "Leave it out to get every place in your plan."
      }
     ],
     "responses": {
@@ -81,6 +81,16 @@
          "unit": "100 USD",
          "updated_at": "2026-12-02T18:51:00+03:00",
          "source": "pashadollar.com"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Place outside your plan",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
         }
        }
       }
